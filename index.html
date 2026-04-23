@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>רותם בארנו רובינוב – ריפוי מתוך בחירה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf8f2;
+      --warm-white: #fffcf7;
+      --sage: #8aab8e;
+      --sage-light: #b8d4bb;
+      --sage-dark: #5d8a62;
+      --terracotta: #c97b5a;
+      --terracotta-light: #e8a882;
+      --deep: #2c3e35;
+      --text: #3a3a3a;
+      --text-light: #6b6b6b;
+      --gold: #c9a84c;
+      --gold-light: #e8cc88;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', 'Assistant', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(160deg, #2c3e35 0%, #3d5c47 40%, #5d8a62 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 20px 60px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 30% 40%, rgba(138,171,142,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(201,120,90,0.12) 0%, transparent 55%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(138,171,142,0.25);
+      border: 1px solid rgba(138,171,142,0.5);
+      color: var(--sage-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--terracotta-light);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--terracotta), #b5623d);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 16px 44px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 30px rgba(201,123,90,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,123,90,0.55);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 1.4rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 80px 20px; }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--deep);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    /* ─── PROBLEM ─── */
+    .problem {
+      background: var(--warm-white);
+    }
+
+    .problem-list {
+      list-style: none;
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .problem-list li {
+      background: #fff;
+      border-right: 4px solid var(--terracotta);
+      padding: 16px 20px 16px 16px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      color: var(--text);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .empathy-box {
+      background: linear-gradient(135deg, #f3ede6, #ede8e0);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      border-right: 5px solid var(--gold);
+    }
+
+    .empathy-box p {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--deep);
+    }
+
+    /* ─── SOLUTION ─── */
+    .solution {
+      background: linear-gradient(160deg, #f0f7f1 0%, var(--cream) 100%);
+    }
+
+    .solution-intro {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .benefit-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      border-top: 3px solid var(--sage);
+    }
+
+    .benefit-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .benefit-card p {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--deep);
+    }
+
+    @media (max-width: 520px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      background: var(--deep);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .about h2 { color: #fff; }
+
+    .about-inner {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .about-avatar {
+      flex-shrink: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 20px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: rgba(138,171,142,0.2);
+      border: 1px solid rgba(138,171,142,0.4);
+      color: var(--sage-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 50px;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-meta span {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    @media (max-width: 600px) {
+      .about-inner { flex-direction: column; align-items: center; text-align: center; }
+      .about-tags { justify-content: center; }
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how {
+      background: var(--warm-white);
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 36px;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      right: 28px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--sage-light), var(--terracotta-light));
+    }
+
+    .step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 28px 0;
+      position: relative;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(93,138,98,0.3);
+      z-index: 1;
+    }
+
+    .step-body h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--deep);
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 0.97rem;
+      color: var(--text-light);
+    }
+
+    /* ─── FOR WHO ─── */
+    .forwho {
+      background: linear-gradient(160deg, #f0f7f1 0%, var(--cream) 100%);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: '✓';
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* ─── WHY ─── */
+    .why {
+      background: linear-gradient(135deg, #2c3e35 0%, #3d5c47 100%);
+      text-align: center;
+    }
+
+    .why h2 { color: #fff; }
+
+    .why p {
+      font-size: 1.18rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .why p strong { color: var(--sage-light); }
+
+    /* ─── CTA FORM ─── */
+    .cta-section {
+      background: var(--cream);
+    }
+
+    .cta-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 52px 44px;
+      box-shadow: 0 12px 50px rgba(0,0,0,0.08);
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .cta-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e8e8e8;
+      border-radius: 12px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--sage);
+    }
+
+    .form-group input::placeholder {
+      color: #b0b0b0;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--terracotta), #b5623d);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 24px rgba(201,123,90,0.35);
+      font-family: 'Heebo', sans-serif;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(201,123,90,0.5);
+    }
+
+    /* ─── FAQ ─── */
+    .faq {
+      background: var(--warm-white);
+    }
+
+    .faq-list {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--deep);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      direction: rtl;
+    }
+
+    .faq-q .arrow {
+      flex-shrink: 0;
+      color: var(--sage);
+      font-size: 1.1rem;
+      transition: transform 0.25s;
+    }
+
+    .faq-item.open .faq-q .arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-light);
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding: 0 24px 20px;
+    }
+
+    /* ─── FOOTER CTA ─── */
+    .footer-cta {
+      background: linear-gradient(160deg, #2c3e35, #3d5c47);
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .footer-cta h2 {
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .footer-cta p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.08rem;
+      margin-bottom: 36px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1a2820;
+      text-align: center;
+      padding: 28px 20px;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.85rem;
+    }
+
+    /* ─── FLOATING CTA ─── */
+    .float-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: linear-gradient(135deg, var(--terracotta), #b5623d);
+      color: #fff;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(201,123,90,0.5);
+      z-index: 999;
+      transition: transform 0.2s;
+      display: none;
+    }
+
+    .float-btn:hover { transform: translateY(-2px); }
+
+    @media (max-width: 700px) {
+      .float-btn { display: inline-block; }
+      .cta-box { padding: 36px 24px; }
+      section { padding: 60px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">ריפוי עמוק · גוף · רגש · תודעה</div>
+      <h1>נמאס לך לחיות עם כאב כרוני <span>שלא עובר?</span></h1>
+      <p class="hero-sub">יש דרך אחרת — ריפוי עמוק שמשלב גוף, רגש ותודעה<br>טיפול היפרתרמיה בשיטת אונטסו בשילוב כלים תודעתיים ורגשיים לשחרור כאב, איזון הגוף וחזרה לחיים מלאים יותר</p>
+      <a href="#contact" class="btn-primary">👉 קבע/י שיחת ייעוץ ללא התחייבות</a>
+    </div>
+    <div class="hero-scroll">↓</div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="container">
+      <div class="section-label">הבעיה</div>
+      <h2>אם ניסית כבר הכל — וזה עדיין לא עוזר</h2>
+      <ul class="problem-list">
+        <li>ניסית טיפולים, כדורים, רופאים — ועדיין הכאב חוזר שוב ושוב</li>
+        <li>את/ה מרגיש/ה שהגוף "תקוע", עייף, לא משתף פעולה</li>
+        <li>ואולי אפילו אמרו לך שזה "בראש שלך"...</li>
+      </ul>
+      <div class="empathy-box">
+        <p>❤️ את/ה לא לבד.<br>הרבה מהכאבים שאנחנו חווים הם שילוב של עומס פיזי, רגשי ותודעתי — וכדי לרפא אותם, צריך לטפל בכולם יחד.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution">
+    <div class="container">
+      <div class="section-label">הפתרון</div>
+      <h2>ריפוי מכל הרבדים — גוף, רגש ותודעה</h2>
+      <p class="solution-intro">אני משלבת טיפול היפרתרמיה (אונטסו) יחד עם עבודה תודעתית ורגשית, כדי לאפשר ריפוי עמוק ואמיתי:</p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <p>חיזוק מערכת החיסון</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚖️</div>
+          <p>איזון מערכת העצבים</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌿</div>
+          <p>שחרור כאבים כרוניים</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✨</div>
+          <p>שיפור איכות החיים</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">💫</div>
+          <p>חיבור מחדש לגוף שלך</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="container">
+      <div class="section-label" style="color: var(--sage-light)">מי אני</div>
+      <h2>רותם בארנו רובינוב</h2>
+      <div class="about-inner">
+        <div class="about-avatar">🌿</div>
+        <div class="about-text">
+          <p>מלווה אנשים בתהליכי ריפוי מכאב כרוני באמצעות שילוב ייחודי של כלים שמטפלים בגוף, בתודעה ובנשמה.</p>
+          <div class="about-tags">
+            <span class="tag">היפרתרמיה · אונטסו</span>
+            <span class="tag">שיטת TMS לריפוי כאבים</span>
+            <span class="tag">כלים אימוניים ותודעתיים</span>
+            <span class="tag">עבודה רגשית ואנרגטית</span>
+          </div>
+          <div class="about-meta">
+            <span>📍 קליניקה פרטית בכפר סבא</span>
+            <span>🎤 מנחה סדנאות והרצאות</span>
+            <span>❤️ מטפלת בחיילים פצועים בעמותת "בלב אחד"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="container">
+      <div class="section-label">איך זה עובד</div>
+      <h2>תהליך הריפוי — שלושה שלבים</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>אבחון והיכרות</h3>
+            <p>מבינים יחד מה מקור הכאב — פיזי, רגשי או משולב — ומתאימים את הטיפול אישית אליך.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>טיפול משולב</h3>
+            <p>היפרתרמיה + עבודה תודעתית ורגשית לשחרור חסמים שהגוף צבר לאורך זמן.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>תהליך ריפוי</h3>
+            <p>בניית שינוי עמוק ויציב — לא "ניהול כאב" אלא ריפוי אמיתי לאורך זמן.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHO -->
+  <section class="forwho">
+    <div class="container">
+      <div class="section-label">למי זה מתאים</div>
+      <h2>אולי זה בדיוק בשבילך</h2>
+      <ul class="check-list">
+        <li>אנשים עם כאבים כרוניים שלא מוצאים מנוחה</li>
+        <li>מי שלא מצא פתרון ברפואה הקונבנציונלית</li>
+        <li>מי שמוכן להסתכל לעומק וליצור שינוי אמיתי</li>
+        <li>מי שרוצה לשפר איכות חיים — ולא רק "להעלים סימפטומים"</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="container">
+      <div class="section-label" style="color: var(--sage-light)">למה הגישה הזו</div>
+      <h2>כי ריפוי אמיתי לא קורה רק בגוף</h2>
+      <p>הוא קורה כשמטפלים גם <strong>בתודעה, ברגש ובאנרגיה</strong>.<br>הגישה הזו רואה אותך שלם/ה — לא רק אוסף של תסמינים.</p>
+    </div>
+  </section>
+
+  <!-- CTA FORM -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>👉 רוצה לבדוק אם זה מתאים לך?</h2>
+        <p>השאר/י פרטים ואחזור אליך לשיחת ייעוץ אישית — ללא התחייבות</p>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <input type="text" placeholder="שם מלא" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="טלפון" required />
+          </div>
+          <button type="submit" class="btn-submit">שלח/י ➜</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="container">
+      <div class="section-label">שאלות נפוצות</div>
+      <h2>שאלות שאנשים שואלים</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            האם הטיפול מתאים לכולם?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">הטיפול מותאם אישית לאחר שיחת אבחון. בשיחה נבין יחד מה מתאים לך ואיך נוכל לעזור.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            כמה זמן לוקח לראות תוצאות?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">זה משתנה מאדם לאדם, אך רבים חווים הקלה כבר בשלבים הראשונים של הטיפול.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            האם זה מחליף טיפול רפואי?
+            <span class="arrow">▾</span>
+          </button>
+          <div class="faq-a">הטיפול משלים ואינו מחליף ייעוץ רפואי. אנחנו עובדים בצד לצד עם הרפואה הקונבנציונלית.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <div class="container">
+      <h2>הריפוי מתחיל בהחלטה</h2>
+      <p>אם הגעת לכאן — אולי זה הזמן לבחור אחרת.</p>
+      <a href="#contact" class="btn-primary">👉 השאר/י פרטים עכשיו</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 רותם בארנו רובינוב · ריפוי מתוך בחירה · כפר סבא</p>
+  </footer>
+
+  <!-- FLOATING BUTTON (mobile) -->
+  <a href="#contact" class="float-btn">קבע/י שיחה ►</a>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = '✓ קיבלתי! אחזור אליך בקרוב';
+      btn.style.background = 'linear-gradient(135deg, #5d8a62, #3d6645)';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
